@@ -92,7 +92,7 @@ for i, (ar, r, label, cat, n) in enumerate(items):
 ax.set_yticks(range(len(items)))
 ax.set_yticklabels(ylabels, fontsize=10)
 ax.axvline(0, color='black', lw=0.8)
-ax.set_xlim(-0.6, 1.0)
+ax.set_xlim(-0.8, 1.0)
 ax.set_xlabel('Correlation with per-model failure rate (Phase 1 + Phase 2)', fontsize=11)
 ax.set_title('Only baseline generation length predicts fragility\n'
              f'Every measured property vs failure (n={N_FULL} unless noted; hatched = incomplete data)',

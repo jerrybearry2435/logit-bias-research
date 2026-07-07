@@ -78,7 +78,7 @@ for x, y, lbl, n in zip(xs, ys, labels, ns):
 
 # trend line
 slope, intercept = np.polyfit(xs_a, ys_a, 1)
-xl = np.linspace(-0.3, 1.0, 100)
+xl = np.linspace(-0.7, 1.0, 100)
 ax.plot(xl, slope*xl + intercept, '--', color='#2c7a4d', lw=2, alpha=0.8,
         label=f'trend (meta-r = {meta:+.2f})')
 
@@ -90,7 +90,7 @@ ax.set_title('Architecture predicts failure only through generation length\n'
              fontsize=12)
 ax.grid(alpha=0.3); ax.set_axisbelow(True)
 ax.legend(loc='upper left', fontsize=10)
-ax.set_xlim(-0.35, 1.0); ax.set_ylim(-0.1, 1.0)
+ax.set_xlim(-0.7, 1.0); ax.set_ylim(-0.45, 1.0)
 # note about marker shape
 ax.text(0.99, 0.02, f'circle = full data (n={N_FULL});  square = incomplete (n<{N_FULL})',
         transform=ax.transAxes, ha='right', va='bottom', fontsize=8, style='italic', color='gray')
