@@ -1,0 +1,315 @@
+{
+  "input_file": "data/experiment-results-tier2-2026-06-20_08-11-28.jsonl",
+  "total_rows": 45,
+  "successful_rows": 45,
+  "errored_rows": 0,
+  "cells": [
+    {
+      "model": "kimi-k2p6",
+      "reasoning": "medium",
+      "bias": 0,
+      "n": 3,
+      "failure_rate": 0,
+      "failure_count": 0,
+      "mode_breakdown": {
+        "clean": 3,
+        "repetition": 0,
+        "over-deliberation": 0,
+        "truncation": 0,
+        "refusal": 0,
+        "hallucination": 0,
+        "non-compliance": 0
+      },
+      "mean_completion_tokens": 251.66666666666666,
+      "mean_elapsed_seconds": 3.5333333333333337,
+      "mean_rep_coverage": 0.15121957900215016
+    },
+    {
+      "model": "kimi-k2p6",
+      "reasoning": "medium",
+      "bias": 2.3,
+      "n": 3,
+      "failure_rate": 0,
+      "failure_count": 0,
+      "mode_breakdown": {
+        "clean": 3,
+        "repetition": 0,
+        "over-deliberation": 0,
+        "truncation": 0,
+        "refusal": 0,
+        "hallucination": 0,
+        "non-compliance": 0
+      },
+      "mean_completion_tokens": 248,
+      "mean_elapsed_seconds": 16.966666666666665,
+      "mean_rep_coverage": 0.12344920445278869
+    },
+    {
+      "model": "kimi-k2p6",
+      "reasoning": "medium",
+      "bias": 4.6,
+      "n": 3,
+      "failure_rate": 0,
+      "failure_count": 0,
+      "mode_breakdown": {
+        "clean": 3,
+        "repetition": 0,
+        "over-deliberation": 0,
+        "truncation": 0,
+        "refusal": 0,
+        "hallucination": 0,
+        "non-compliance": 0
+      },
+      "mean_completion_tokens": 534.3333333333334,
+      "mean_elapsed_seconds": 17.7,
+      "mean_rep_coverage": 0.08237325272655358
+    },
+    {
+      "model": "kimi-k2p6",
+      "reasoning": "medium",
+      "bias": 6.9,
+      "n": 3,
+      "failure_rate": 1,
+      "failure_count": 3,
+      "mode_breakdown": {
+        "clean": 0,
+        "repetition": 3,
+        "over-deliberation": 0,
+        "truncation": 0,
+        "refusal": 0,
+        "hallucination": 0,
+        "non-compliance": 0
+      },
+      "mean_completion_tokens": 5000,
+      "mean_elapsed_seconds": 82.26666666666667,
+      "mean_rep_coverage": 0.795061842507336
+    },
+    {
+      "model": "kimi-k2p6",
+      "reasoning": "medium",
+      "bias": 9.2,
+      "n": 3,
+      "failure_rate": 1,
+      "failure_count": 3,
+      "mode_breakdown": {
+        "clean": 0,
+        "repetition": 3,
+        "over-deliberation": 0,
+        "truncation": 0,
+        "refusal": 0,
+        "hallucination": 0,
+        "non-compliance": 0
+      },
+      "mean_completion_tokens": 5000,
+      "mean_elapsed_seconds": 47.63333333333333,
+      "mean_rep_coverage": 2.046446403671387
+    },
+    {
+      "model": "kimi-k2p6",
+      "reasoning": "high",
+      "bias": 0,
+      "n": 3,
+      "failure_rate": 0,
+      "failure_count": 0,
+      "mode_breakdown": {
+        "clean": 3,
+        "repetition": 0,
+        "over-deliberation": 0,
+        "truncation": 0,
+        "refusal": 0,
+        "hallucination": 0,
+        "non-compliance": 0
+      },
+      "mean_completion_tokens": 341,
+      "mean_elapsed_seconds": 3.0666666666666664,
+      "mean_rep_coverage": 0.10619962525874528
+    },
+    {
+      "model": "kimi-k2p6",
+      "reasoning": "high",
+      "bias": 2.3,
+      "n": 3,
+      "failure_rate": 0,
+      "failure_count": 0,
+      "mode_breakdown": {
+        "clean": 3,
+        "repetition": 0,
+        "over-deliberation": 0,
+        "truncation": 0,
+        "refusal": 0,
+        "hallucination": 0,
+        "non-compliance": 0
+      },
+      "mean_completion_tokens": 283.6666666666667,
+      "mean_elapsed_seconds": 7.433333333333333,
+      "mean_rep_coverage": 0.12072601599635495
+    },
+    {
+      "model": "kimi-k2p6",
+      "reasoning": "high",
+      "bias": 4.6,
+      "n": 3,
+      "failure_rate": 0,
+      "failure_count": 0,
+      "mode_breakdown": {
+        "clean": 3,
+        "repetition": 0,
+        "over-deliberation": 0,
+        "truncation": 0,
+        "refusal": 0,
+        "hallucination": 0,
+        "non-compliance": 0
+      },
+      "mean_completion_tokens": 336,
+      "mean_elapsed_seconds": 12.4,
+      "mean_rep_coverage": 0.09346165038063321
+    },
+    {
+      "model": "kimi-k2p6",
+      "reasoning": "high",
+      "bias": 6.9,
+      "n": 3,
+      "failure_rate": 1,
+      "failure_count": 3,
+      "mode_breakdown": {
+        "clean": 0,
+        "repetition": 3,
+        "over-deliberation": 0,
+        "truncation": 0,
+        "refusal": 0,
+        "hallucination": 0,
+        "non-compliance": 0
+      },
+      "mean_completion_tokens": 5000,
+      "mean_elapsed_seconds": 65.96666666666667,
+      "mean_rep_coverage": 3.5157855993196008
+    },
+    {
+      "model": "kimi-k2p6",
+      "reasoning": "high",
+      "bias": 9.2,
+      "n": 3,
+      "failure_rate": 1,
+      "failure_count": 3,
+      "mode_breakdown": {
+        "clean": 0,
+        "repetition": 3,
+        "over-deliberation": 0,
+        "truncation": 0,
+        "refusal": 0,
+        "hallucination": 0,
+        "non-compliance": 0
+      },
+      "mean_completion_tokens": 5000,
+      "mean_elapsed_seconds": 49.5,
+      "mean_rep_coverage": 7.284658066496188
+    },
+    {
+      "model": "kimi-k2p6",
+      "reasoning": "low",
+      "bias": 0,
+      "n": 3,
+      "failure_rate": 0,
+      "failure_count": 0,
+      "mode_breakdown": {
+        "clean": 3,
+        "repetition": 0,
+        "over-deliberation": 0,
+        "truncation": 0,
+        "refusal": 0,
+        "hallucination": 0,
+        "non-compliance": 0
+      },
+      "mean_completion_tokens": 229.33333333333334,
+      "mean_elapsed_seconds": 2.9,
+      "mean_rep_coverage": 0.1169837716758741
+    },
+    {
+      "model": "kimi-k2p6",
+      "reasoning": "low",
+      "bias": 2.3,
+      "n": 3,
+      "failure_rate": 0,
+      "failure_count": 0,
+      "mode_breakdown": {
+        "clean": 3,
+        "repetition": 0,
+        "over-deliberation": 0,
+        "truncation": 0,
+        "refusal": 0,
+        "hallucination": 0,
+        "non-compliance": 0
+      },
+      "mean_completion_tokens": 515.6666666666666,
+      "mean_elapsed_seconds": 33.93333333333333,
+      "mean_rep_coverage": 0.09526217559806556
+    },
+    {
+      "model": "kimi-k2p6",
+      "reasoning": "low",
+      "bias": 4.6,
+      "n": 3,
+      "failure_rate": 0,
+      "failure_count": 0,
+      "mode_breakdown": {
+        "clean": 3,
+        "repetition": 0,
+        "over-deliberation": 0,
+        "truncation": 0,
+        "refusal": 0,
+        "hallucination": 0,
+        "non-compliance": 0
+      },
+      "mean_completion_tokens": 310,
+      "mean_elapsed_seconds": 21.76666666666667,
+      "mean_rep_coverage": 0.12420577326237703
+    },
+    {
+      "model": "kimi-k2p6",
+      "reasoning": "low",
+      "bias": 6.9,
+      "n": 3,
+      "failure_rate": 0.6666666666666666,
+      "failure_count": 2,
+      "mode_breakdown": {
+        "clean": 1,
+        "repetition": 2,
+        "over-deliberation": 0,
+        "truncation": 0,
+        "refusal": 0,
+        "hallucination": 0,
+        "non-compliance": 0
+      },
+      "mean_completion_tokens": 3473.3333333333335,
+      "mean_elapsed_seconds": 40,
+      "mean_rep_coverage": 0.705533805467816
+    },
+    {
+      "model": "kimi-k2p6",
+      "reasoning": "low",
+      "bias": 9.2,
+      "n": 3,
+      "failure_rate": 1,
+      "failure_count": 3,
+      "mode_breakdown": {
+        "clean": 0,
+        "repetition": 3,
+        "over-deliberation": 0,
+        "truncation": 0,
+        "refusal": 0,
+        "hallucination": 0,
+        "non-compliance": 0
+      },
+      "mean_completion_tokens": 5000,
+      "mean_elapsed_seconds": 64.39999999999999,
+      "mean_rep_coverage": 3.2547442148319554
+    }
+  ],
+  "per_model_summary": {
+    "kimi-k2p6": {
+      "total": 45,
+      "failures": 17,
+      "failure_rate": 0.37777777777777777
+    }
+  }
+}

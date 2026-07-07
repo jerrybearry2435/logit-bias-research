@@ -1,0 +1,60 @@
+{
+  "problems": [
+    {
+      "id": "divisors_3_not_5",
+      "problem": "How many positive integers less than 100 are divisible by 3 but not by 5?",
+      "answer": "27",
+      "answer_aliases": ["27"],
+      "vocab_required": ["integer", "divisible", "divisor"]
+    },
+    {
+      "id": "modular_exp",
+      "problem": "What is the remainder when 7^100 is divided by 5?",
+      "answer": "1",
+      "answer_aliases": ["1"],
+      "vocab_required": ["remainder", "modulo", "exponent"]
+    },
+    {
+      "id": "gcd_84_132",
+      "problem": "Find the greatest common divisor of 84 and 132.",
+      "answer": "12",
+      "answer_aliases": ["12"],
+      "vocab_required": ["greatest", "common", "divisor", "factor"]
+    },
+    {
+      "id": "quadratic_roots",
+      "problem": "If the roots of the quadratic equation x^2 - 7x + 12 = 0 are r and s, find r^2 + s^2.",
+      "answer": "25",
+      "answer_aliases": ["25"],
+      "vocab_required": ["quadratic", "roots", "equation", "polynomial"]
+    },
+    {
+      "id": "permutations",
+      "problem": "How many distinct ways can you arrange all the letters of the word PROBABILITY?",
+      "answer": "9979200",
+      "answer_aliases": ["9979200", "9,979,200"],
+      "vocab_required": ["arrange", "permutation", "distinct", "factorial"]
+    },
+    {
+      "id": "dice_sum_7",
+      "problem": "A fair six-sided die is rolled twice. What is the probability that the sum of the two rolls is 7? Express your answer as a fraction in simplest form.",
+      "answer": "1/6",
+      "answer_aliases": ["1/6", "0.1666666666666667", "0.167", "0.17"],
+      "vocab_required": ["probability", "outcome", "fraction"]
+    },
+    {
+      "id": "isosceles_area",
+      "problem": "An isosceles triangle has two equal sides of length 13 and a base of length 10. What is the area of the triangle?",
+      "answer": "60",
+      "answer_aliases": ["60"],
+      "vocab_required": ["isosceles", "triangle", "perimeter", "vertex"]
+    },
+    {
+      "id": "sum_odd_integers",
+      "problem": "What is the sum of the first 20 positive odd integers?",
+      "answer": "400",
+      "answer_aliases": ["400"],
+      "vocab_required": ["integer", "odd", "sequence", "summation"]
+    }
+  ]
+}

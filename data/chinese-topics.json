@@ -1,0 +1,12 @@
+{
+  "topics": [
+    { "id": "quantum_entanglement", "chinese": "量子纠缠", "english": "quantum entanglement" },
+    { "id": "photosynthesis", "chinese": "光合作用", "english": "photosynthesis" },
+    { "id": "plate_tectonics", "chinese": "板块构造", "english": "plate tectonics" },
+    { "id": "immune_system", "chinese": "免疫系统", "english": "the immune system" },
+    { "id": "dna_replication", "chinese": "DNA复制", "english": "DNA replication" },
+    { "id": "general_relativity", "chinese": "广义相对论", "english": "general relativity" },
+    { "id": "neural_networks", "chinese": "神经网络", "english": "neural networks" },
+    { "id": "water_cycle", "chinese": "水循环", "english": "the water cycle" }
+  ]
+}

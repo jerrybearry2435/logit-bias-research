@@ -1,0 +1,35 @@
+{
+  "input_file": "data/experiment-results-tier1-2026-06-20_00-13-03.jsonl",
+  "total_rows": 3,
+  "successful_rows": 3,
+  "errored_rows": 0,
+  "cells": [
+    {
+      "model": "kimi-k2p6",
+      "reasoning": "medium",
+      "bias": 6.9,
+      "n": 3,
+      "failure_rate": 1,
+      "failure_count": 3,
+      "mode_breakdown": {
+        "clean": 0,
+        "repetition": 3,
+        "over-deliberation": 0,
+        "truncation": 0,
+        "refusal": 0,
+        "hallucination": 0,
+        "non-compliance": 0
+      },
+      "mean_completion_tokens": 10000,
+      "mean_elapsed_seconds": 103.03333333333335,
+      "mean_rep_coverage": 0.27063107372663703
+    }
+  ],
+  "per_model_summary": {
+    "kimi-k2p6": {
+      "total": 3,
+      "failures": 3,
+      "failure_rate": 1
+    }
+  }
+}
