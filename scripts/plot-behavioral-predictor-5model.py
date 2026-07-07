@@ -67,7 +67,7 @@ for x, y, m in zip(xs, ys, labels):
         ax.annotate(NAMES[m], (x, y), xytext=(8, -8), textcoords='offset points',
                     fontsize=10, fontweight='bold')
 
-ax.set_xlabel('Mean completion tokens at baseline (bias=0, reasoning=low)', fontsize=11)
+ax.set_xlabel('Mean completion tokens at baseline (bias=0, reasoning on)', fontsize=11)
 ax.set_ylabel('Per-model failure rate, % (Phase 1 + Phase 2 averaged)', fontsize=11)
 ax.set_title('Behavioral predictor: chattier models are more bias-fragile\n'
              f'(raw r={fit_r:+.2f}; n=5, excluding GPT-OSS 120B)',

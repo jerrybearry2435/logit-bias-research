@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Logit bias is a common tool to guide or deter models from certain tokens and repetition/degeneration collapse is a known failure mode in LLMs. However, applied positive bias has not been systematically tested to see if it's a controllable trigger. 5 open source reasoning models were used and tested across 5 different logit bias values, 2 languages, 8 topics and 8 math problems, repeated 10 times. It was found that applied positive bias causes models to collapse across both English and Chinese, as well as explaining concepts and solving math problems. In addition, this behavior occurs with or without reasoning and the highest predictor of logit bias induced collapse is a model's behavior, not its architecture. 
+Logit bias is a common tool to guide or deter models from certain tokens and repetition/degeneration collapse is a known failure mode in LLMs. However, applied positive bias has not been systematically tested to see if it's a controllable trigger. 5 open source reasoning models were used and tested across 5 different logit bias values, 2 languages, 8 topics and 8 math problems, repeated 10 times. It was found that applied positive bias causes models to collapse across both English and Chinese, as well as explaining concepts and solving math problems. In addition, this behavior occurs with or without reasoning and a model's baseline verbosity is the most reliable predictor of its collapse. 
 
 ## 1. Introduction
 
@@ -10,7 +10,7 @@ Logit bias is an inference time setting that allows you to adjust the probabilit
 
 Open sourced reasoning models were used under different bias levels in order to guide the models into giving simple explanations in both Chinese and English, as well as solving math problems. Then failure rates were analyzed to determine what predicts whether a model collapses under bias. 
 
-This study found that applied positive logit bias causes collapse across both Chinese and English, math and explanation prompts, and occurs with or without reasoning. In addition the number one predictor that was found was a model's baseline verbosity, a finding that holds up against the architectural properties we measured. In other words, what breaks a model under bias is its behavior, not its architecture. 
+This study found that applied positive logit bias causes collapse across both Chinese and English, math and explanation prompts, and occurs with or without reasoning. In addition the most reliable predictor that was found was a model's baseline verbosity. In other words, how chatty a model is predicts how easily it collapses under logit bias conditions. 
 
 ## 2. Methodology
 
@@ -37,7 +37,7 @@ During initial data collection the primary signal of failure was catastrophic re
 
 Alongside this post data-collection analysis, another test was run that mirrored the existing Phase 1 and 2 procedures with the exception of toggling reasoning off. Only 4 models were used in this test because Minimax M2.7 required reasoning. 
 
-The total cost for this experiment was approximately $20 across \~4000 API calls and \~9M tokens consumed.   
+The cost for the reported analysis was approximately $14 across \~2,650 API calls and \~5.8 million tokens consumed.   
 
 All experiment scripts, bias maps, raw output logs, and figures are available at https://github.com/jerrybearry2435/logit-bias-research.
 
@@ -112,9 +112,9 @@ A test was conducted to see if turning reasoning off on models had any effects o
 
 ### 4.1 Behavioral predictor
 
-A model's baseline chattiness or its verbosity (the number of completion tokens it outputs under a bias of 0 while reasoning) is the strongest single predictor of collapse we measured. Out of the 5 models tested a correlation of r = +0.83 was found. 
+A model's baseline chattiness or its verbosity (the number of completion tokens it outputs under a bias of 0 while reasoning) is the most reliable predictor of collapse we measured. Out of the 5 models tested a correlation of r = +0.83 was found. 
 
-Among behavioral measures, only generation length (chattiness) predicts failure; output style, vocabulary diversity, and entropy do not. The architectural properties that come closest to competing (params per active expert, MoE active experts/token, and quantization bits) only correlate with failure rate to the extent that they correlate with generation length (r = +0.96, shown in the entanglement figure). This shows that architectural properties provide little independent explanation for fragility. They predict failure only to the extent that they track generation length, which is the single highest correlate. 
+Among behavioral measures, only generation length (chattiness) predicts failure; output style, vocabulary diversity, and entropy do not. The architectural properties that come closest to competing (params per active expert, MoE active experts/token, and quantization bits) mostly correlate with failure rate to the extent that they correlate with generation length (meta-r = +0.93, shown in the entanglement figure). This shows that architectural properties provide little correlation with failure past their link to generation length. While MoE active experts/token is a stronger correlate, it doesn't actually establish causation. In section 3.5 when reasoning was turned off there was a clear drop off in failure rate despite the model's MoE active experts/token not changing. 
 
 Categorical architectural properties (those without numerical values) were also examined for patterns between the more robust and fragile models. Not a single architectural property aligned with lower or higher failure rate except for quantization, which was already found to not provide an independent explanation for model collapse. 
 
@@ -126,15 +126,15 @@ Note: Only 5 models were tested and some models had architectural properties hid
 
 ![Correlation ranking — every measured property vs failure; only generation length predicts](data/heatmaps/correlation-ranking-5model.png)
 
-*Each bar is a measured property's correlation with failure rate. Baseline generation length sits near the top; architectural properties are weaker or rest on incomplete data (fewer than 5 models).*
+*Each bar is a measured property's correlation with failure rate. Baseline generation length is the strongest predictor with complete data (n=5). The two hatched bars that rank as high or higher (MoE experts/token, params per active expert) rest on only 3 models and are unreliable; every other property is weaker.*
 
-![Architecture predicts failure only through generation length (meta-r = +0.95)](data/heatmaps/architecture-length-entanglement-5model.png)
+![Architecture predicts failure largely through generation length (meta-r = +0.93)](data/heatmaps/architecture-length-entanglement-5model.png)
 
-*Each point is an architectural property: its correlation with generation length (x-axis) against its correlation with failure (y-axis). Points fall along the diagonal (meta-r = 0.95), meaning a property predicts failure only to the extent it tracks length.*
+*Each point is an architectural property: its correlation with generation length (x-axis) against its correlation with failure (y-axis). Points fall along the diagonal (meta-r = 0.93), meaning a property predicts failure largely to the extent it tracks length.*
 
 ### 4.2 Mechanism
 
-Logit bias induced collapse is generally caused by the amount of tokens a model outputs. Collapse happens when the bias being applied causes the model to fail to terminate coherently, which usually takes the form of a repetition loop but can also manifest as rambling, where the model continues to speak about the topic without ever stopping. Once in this loop the model can't escape because as the loop continues the chance of generating the same tokens increases. This self-reinforcing behavior has been documented in prior work on neural text degeneration (Holtzman et al., 2019; Xu et al., 2022). 
+Applying logit bias to models creates per-token drift, and collapse becomes more likely the stronger the bias. Generation length adds to this by giving that drift more tokens to compound on. Collapse happens when the bias being applied causes the model to fail to terminate coherently, which usually takes the form of a repetition loop but can also manifest as rambling, where the model continues to speak about the topic without ever stopping. Once in this loop the model can't escape because as the loop continues the chance of generating the same tokens increases. This self-reinforcing behavior has been documented in prior work on neural text degeneration (Holtzman et al., 2019; Xu et al., 2022). 
 
 There are two parts of this loop, an entry phase and a lock-in phase. 
 
@@ -142,13 +142,13 @@ There are two parts of this loop, an entry phase and a lock-in phase.
 
 **Lock-in:** Once the model begins repeating itself it can't stop. After each repetition the probability that the model continues to repeat itself increases further and further. 
 
-Three observations are consistent with this mechanism: Under a bias of 0 even the most chatty models don't collapse, reasoning creates more failure, and a model's chattiness is the highest correlation found for a model's failure rate. 
+Three observations are consistent with this mechanism: Under a bias of 0 even the most chatty models don't collapse, reasoning creates more failure, and a model's chattiness is the most reliable correlation found for a model's failure rate. 
 
 In all 3 phases of this experiment all models had either a 0% failure rate or a near 0% failure rate when their logit bias was set to 0 while having reasoning on. Phase 1's dose-response curve shows that every single model had a 0% failure rate. Phase 2's dose-response curve showed that only Qwen 3.7 Plus and Minimax M2.7 had nonzero failure rates, which were still near 0% at 6.7% and 3.3% respectively. In Phase 3 all models had a 0% failure rate when the logit bias was set to 0. This shows that under a bias of 0 all models, even chatty ones, don't collapse when under reasoning. 
 
 In Section 3.5 it's clear that toggling reasoning off drastically reduces a model's failure rate. At a logit bias of 6.9, GLM 5.1 and Qwen 3.7 Plus dropped to near zero failure while Kimi K2.6's failure rate was cut in half when reasoning was turned off. This ties directly into the idea that a model's chattiness predicts a higher rate of logit-bias-induced collapse. Since reasoning forces models to generate more text, it raises the likelihood of a model entering a repetitive loop. DeepSeek V4 Flash, however, goes against this claim since its failure rate with and without reasoning doesn't change. But, under more investigation DeepSeek's reasoning output contained very little content, which is consistent with the claimed mechanism as negligible tokens were generated during DeepSeek's reasoning. 
 
-The third supporting point was established in Section 4.1. Generation length is the single strongest correlate of a model's failure rate. This is exactly what the mechanism predicts. The more tokens a model generates the more chances it has to enter a repetition loop, causing the chattiest models to collapse the most. 
+The third supporting point was established in Section 4.1. Generation length is the most reliable correlate of a model's failure rate. This is exactly what the mechanism predicts. The more tokens a model generates the more chances it has to enter a repetition loop, causing the chattiest models to collapse the most. 
 
 This mechanism is proposed rather than directly verified. Token level probabilities were not accessible, meaning the claim cannot be directly demonstrated. 
 
@@ -169,7 +169,7 @@ This mechanism is proposed rather than directly verified. Token level probabilit
 
 ## 6. Discussion & Conclusion
 
-Logit bias induced collapse is largely driven by a model's generation length and is replicated across languages and different tasks. While repetition/degeneration loops are a documented failure mode, logit bias is a controllable external trigger for that failure and generation length increases the likelihood of this trigger. The bias creates a higher likelihood of token irregularity, thus creating more chances for a model to enter a loop that it cannot terminate. If generation length is then also included, it further increases the chance that a model enters these loops by creating more tokens for the model to trip up on. Anyone applying logit bias to reasoning models should expect this catastrophic behavior, scaling with both the magnitude of the bias applied and the model's generation length. 
+Logit bias induced collapse grows with bias magnitude and is more severe in models that generate more, and is replicated across languages and different tasks. While repetition/degeneration loops are a documented failure mode, logit bias is a controllable external trigger for that failure and generation length increases the likelihood of this trigger. The bias creates a higher likelihood of token irregularity, thus creating more chances for a model to enter a loop that it cannot terminate. If generation length is then also included, it further increases the chance that a model enters these loops by creating more tokens for the model to trip up on. Anyone applying logit bias to reasoning models should expect this catastrophic behavior, scaling with both the magnitude of the bias applied and the model's generation length. 
 
 ## References
 

@@ -26,7 +26,7 @@ def corr(key, target):
     for m in M:
         v = mp[m].get(key)
         if v is not None: xs.append(v); ys.append(target(m))
-    if len(xs) < 4: return None, len(xs)
+    if len(xs) < 3: return None, len(xs)
     if len(set(xs)) < 2: return None, len(xs)  # constant property -> undefined corr
     r = np.corrcoef(xs, ys)[0,1]
     if np.isnan(r): return None, len(xs)

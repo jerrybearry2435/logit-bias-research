@@ -48,7 +48,7 @@ def corr(getter):
     for m in M:
         v = getter(m)
         if v is not None: xs.append(v); ys.append(Y[m])
-    if len(xs) < 4 or len(set(xs)) < 2: return None, 0
+    if len(xs) < 3 or len(set(xs)) < 2: return None, 0
     return np.corrcoef(xs, ys)[0,1], len(xs)
 
 # (label, getter, category)  category: LENGTH / style / arch
@@ -92,10 +92,10 @@ for i, (ar, r, label, cat, n) in enumerate(items):
 ax.set_yticks(range(len(items)))
 ax.set_yticklabels(ylabels, fontsize=10)
 ax.axvline(0, color='black', lw=0.8)
-ax.set_xlim(-0.8, 1.0)
+ax.set_xlim(-0.8, 1.15)
 ax.set_xlabel('Correlation with per-model failure rate (Phase 1 + Phase 2)', fontsize=11)
-ax.set_title('Only baseline generation length predicts fragility\n'
-             f'Every measured property vs failure (n={N_FULL} unless noted; hatched = incomplete data)',
+ax.set_title('Only baseline generation length reliably predicts fragility\n'
+             f'Every measured property vs failure (n={N_FULL} unless noted; hatched = data not available for all models)',
              fontsize=12)
 ax.grid(axis='x', alpha=0.3)
 ax.set_axisbelow(True)
@@ -103,7 +103,7 @@ ax.set_axisbelow(True)
 legend = [mpatches.Patch(color=COLORS['LENGTH'], label='Behavioral: generation length'),
           mpatches.Patch(color=COLORS['style'], label='Behavioral: output style/diversity'),
           mpatches.Patch(color=COLORS['arch'], label='Architectural'),
-          mpatches.Patch(facecolor='white', edgecolor='black', hatch='////', label=f'Incomplete data (n<{N_FULL}, unreliable)')]
+          mpatches.Patch(facecolor='white', edgecolor='black', hatch='////', label='Data not available for all models')]
 ax.legend(handles=legend, loc='lower right', fontsize=9, framealpha=0.95)
 
 fig.tight_layout()
